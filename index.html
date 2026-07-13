@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>GELPRO — Email Template Test Results</title>
+<style>*{box-sizing:border-box}html,body{margin:0;padding:0}img{max-width:100%}</style>
+</head>
+<body>
+<style>
+  :root {
+    --bg: #F6F1ED;
+    --surface: #FFFFFF;
+    --surface-2: #FBF7F4;
+    --ink: #271A23;
+    --ink-2: #5A4A54;
+    --muted: #8B7B84;
+    --border: #E9E0DB;
+    --border-2: #F1EAE6;
+    --plum: #6B3A57;
+    --plum-deep: #4A2439;
+    --plum-tint: #F0E6EC;
+    --gold: #B6791E;
+    --gold-soft: #F4E7CF;
+    --loser: #CBBFB8;
+    --loser-ink: #6D5F5A;
+    --good: #3E7A54;
+    --shadow: 0 1px 2px rgba(39,26,35,.05), 0 10px 30px -14px rgba(39,26,35,.20);
+    --radius: 16px;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171014;
+      --surface: #211721;
+      --surface-2: #271C27;
+      --ink: #F2E9EF;
+      --ink-2: #C2B2BC;
+      --muted: #8E7E88;
+      --border: #362634;
+      --border-2: #2A1E29;
+      --plum: #C88BAE;
+      --plum-deep: #C88BAE;
+      --plum-tint: #2A1B26;
+      --gold: #DFA94E;
+      --gold-soft: #33271A;
+      --loser: #5F5359;
+      --loser-ink: #C9BCC4;
+      --good: #5FB07E;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 36px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg:#F6F1ED; --surface:#FFFFFF; --surface-2:#FBF7F4; --ink:#271A23; --ink-2:#5A4A54;
+    --muted:#8B7B84; --border:#E9E0DB; --border-2:#F1EAE6; --plum:#6B3A57; --plum-deep:#4A2439;
+    --plum-tint:#F0E6EC; --gold:#B6791E; --gold-soft:#F4E7CF; --loser:#CBBFB8; --loser-ink:#6D5F5A;
+    --good:#3E7A54; --shadow:0 1px 2px rgba(39,26,35,.05), 0 10px 30px -14px rgba(39,26,35,.20);
+  }
+  :root[data-theme="dark"] {
+    --bg:#171014; --surface:#211721; --surface-2:#271C27; --ink:#F2E9EF; --ink-2:#C2B2BC;
+    --muted:#8E7E88; --border:#362634; --border-2:#2A1E29; --plum:#C88BAE; --plum-deep:#C88BAE;
+    --plum-tint:#2A1B26; --gold:#DFA94E; --gold-soft:#33271A; --loser:#5F5359; --loser-ink:#C9BCC4;
+    --good:#5FB07E; --shadow:0 1px 2px rgba(0,0,0,.35), 0 14px 36px -18px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body);
+    line-height: 1.5; -webkit-font-smoothing: antialiased; padding: 32px 18px 56px; }
+  .sheet { max-width: 780px; margin: 0 auto; }
+  .num { font-variant-numeric: tabular-nums; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  h1,h2,h3 { margin: 0; text-wrap: balance; }
+
+  /* header */
+  .top { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom: 30px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .glyph { width:40px; height:40px; border-radius:11px; background:var(--plum); color:#fff;
+    display:grid; place-items:center; font-weight:800; font-size:19px; letter-spacing:-.03em; box-shadow:var(--shadow); }
+  .brand b { font-weight:700; letter-spacing:-.01em; font-size:15px; }
+  .brand span { display:block; font-size:12px; color:var(--muted); font-weight:500; }
+  .byline { font-family:var(--font-mono); font-size:11px; color:var(--muted); text-align:right; letter-spacing:.04em; }
+
+  .hero { margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(27px, 5vw, 40px); font-weight: 800; letter-spacing:-.025em; line-height:1.04; max-width: 18ch; }
+  .hero p { margin: 14px 0 0; color: var(--ink-2); font-size: 15.5px; max-width: 60ch; }
+
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding: 24px; }
+  .stack { display:flex; flex-direction:column; gap:16px; }
+
+  /* variation cards */
+  .vars { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:560px){ .vars{ grid-template-columns:1fr; } }
+  .vcard { position:relative; background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:18px 16px; box-shadow:var(--shadow); }
+  .vcard.win { border:2px solid var(--gold); background:linear-gradient(180deg, var(--gold-soft), var(--surface) 60%); }
+  .vlabel { font-family:var(--font-mono); font-size:11px; color:var(--muted); letter-spacing:.06em; }
+  .vname { font-weight:700; font-size:16px; margin-top:4px; letter-spacing:-.01em; }
+  .vdesc { font-size:12.5px; color:var(--ink-2); margin-top:6px; }
+  .winpill { position:absolute; top:-11px; left:16px; background:var(--gold); color:#fff;
+    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    padding:3px 9px; border-radius:999px; text-transform:uppercase; }
+
+  /* hero result */
+  .result { display:grid; grid-template-columns: auto 1fr; gap:26px; align-items:center; }
+  @media (max-width:560px){ .result{ grid-template-columns:1fr; gap:14px; } }
+  .bignum { font-size: clamp(56px, 12vw, 92px); font-weight:800; letter-spacing:-.05em; line-height:.85; color:var(--gold); }
+  .bignum small { display:block; font-size:14px; font-weight:600; letter-spacing:0; color:var(--ink-2); margin-top:12px; }
+  .result-copy { font-size:15px; color:var(--ink-2); }
+  .result-copy b { color:var(--ink); }
+
+  .kicker { font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+
+  /* bar chart */
+  .chart { display:flex; flex-direction:column; gap:16px; margin-top:18px; }
+  .brow { display:grid; grid-template-columns: 92px 1fr; gap:14px; align-items:center; }
+  .btag { font-size:13px; font-weight:600; }
+  .btag em { display:block; font-style:normal; font-size:11px; color:var(--muted); font-weight:500; }
+  .track { background:var(--surface-2); border-radius:8px; overflow:hidden; }
+  .bar { height:36px; border-radius:8px; display:flex; align-items:center; padding:0 13px;
+    font-weight:700; font-size:13.5px; color:#fff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .bar.win { background:var(--gold); }
+  .bar.lose { background:var(--loser); color:var(--loser-ink); }
+  .liftflag { margin-left:auto; font-family:var(--font-mono); font-size:11px; font-weight:700;
+    background:rgba(255,255,255,.22); padding:2px 8px; border-radius:999px; }
+
+  /* stat tiles */
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:640px){ .tiles{ grid-template-columns:repeat(2,1fr); } }
+  .tile { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; box-shadow:var(--shadow); }
+  .tile .t-lab { font-size:12px; color:var(--muted); font-weight:600; }
+  .tile .t-val { font-size:clamp(26px,4vw,32px); font-weight:800; letter-spacing:-.03em; margin:6px 0 2px; line-height:1; }
+  .tile .t-val.up { color:var(--good); }
+  .tile .t-sub { font-size:11.5px; color:var(--muted); }
+
+  /* recommendation */
+  .rec { background:var(--plum-tint); border:1px solid color-mix(in srgb, var(--plum) 25%, var(--border));
+    border-radius:var(--radius); padding:24px 26px; }
+  .rec h3 { color:var(--plum-deep); font-size:17px; font-weight:800; letter-spacing:-.01em; margin-bottom:10px; }
+  .rec p { margin:0; color:var(--ink-2); font-size:14.5px; }
+  .rec p + p { margin-top:10px; }
+  .rec b { color:var(--ink); }
+
+  .whygrid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:16px; }
+  @media (max-width:560px){ .whygrid{ grid-template-columns:1fr; gap:16px; } }
+  .why-h { font-weight:700; font-size:14.5px; margin-bottom:5px; color:var(--ink);
+    display:flex; align-items:center; gap:8px; }
+  .why-h::before { content:""; width:9px; height:9px; border-radius:3px; background:var(--gold); flex-shrink:0; }
+  .why p { margin:0; font-size:13.5px; color:var(--ink-2); line-height:1.55; }
+
+  .footnote { font-size:12px; color:var(--muted); margin-top:8px; }
+  footer { margin-top:26px; padding-top:18px; border-top:1px solid var(--border-2);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:12px; color:var(--muted); font-family:var(--font-mono); letter-spacing:.03em; }
+  footer b { color:var(--ink-2); font-weight:600; }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+
+<div class="sheet stack" style="gap:22px;">
+
+  <div class="top">
+    <div class="brand">
+      <div class="glyph">G</div>
+      <div><b>GELPRO</b><span>Email Optimisation Report</span></div>
+    </div>
+    <div class="byline">TEST #1 · EMAIL TEMPLATE<br>Engaged 90-day segment</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">A/B/C Design Test · 18 Campaigns</div>
+    <h1 style="margin-top:10px;">We found your highest-converting email template.</h1>
+    <p>We ran three email designs head-to-head across 18 campaigns to your most engaged subscribers. One layout — a <b style="color:var(--ink)">cropped header</b> — beat the others on both clicks and revenue, consistently.</p>
+  </div>
+
+  <!-- the three contenders -->
+  <div class="vars">
+    <div class="vcard">
+      <div class="vlabel">VARIATION A</div>
+      <div class="vname">Header + Footer</div>
+      <div class="vdesc">Full branded header and footer — the current default.</div>
+    </div>
+    <div class="vcard win">
+      <div class="winpill">★ Winner</div>
+      <div class="vlabel">VARIATION B</div>
+      <div class="vname">Crop Header</div>
+      <div class="vdesc">Shortened header <em>and</em> no link-heavy footer — fewer links, straight to the content.</div>
+    </div>
+    <div class="vcard">
+      <div class="vlabel">VARIATION C</div>
+      <div class="vname">Simple</div>
+      <div class="vdesc">Stripped-back, minimal design with little styling.</div>
+    </div>
+  </div>
+
+  <!-- hero result -->
+  <div class="card">
+    <div class="result">
+      <div class="bignum num">+25.7%<small>MORE REVENUE than the current template</small></div>
+      <div class="result-copy">
+        The <b>Crop Header</b> template generated <b>A$10,073</b> across the test — <b>A$2,059 more</b> than the full Header + Footer layout on the same emails, and <b>+32.9%</b> more than the Simple design. It also lifted click rate <b>+6.1%</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- revenue chart -->
+  <div class="card">
+    <div class="kicker">Total revenue by template · 18 campaigns (AUD)</div>
+    <div class="chart">
+      <div class="brow">
+        <div class="btag">B <em>Crop header</em></div>
+        <div class="track"><div class="bar win" style="width:100%">A$10,073 <span class="liftflag">WINNER</span></div></div>
+      </div>
+      <div class="brow">
+        <div class="btag">A <em>Header + footer</em></div>
+        <div class="track"><div class="bar lose" style="width:79.6%">A$8,014</div></div>
+      </div>
+      <div class="brow">
+        <div class="btag">C <em>Simple</em></div>
+        <div class="track"><div class="bar lose" style="width:75.3%">A$7,581</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- click rate chart -->
+  <div class="card">
+    <div class="kicker">Average click rate by template</div>
+    <div class="chart">
+      <div class="brow">
+        <div class="btag">B <em>Crop header</em></div>
+        <div class="track"><div class="bar win" style="width:100%">0.89%</div></div>
+      </div>
+      <div class="brow">
+        <div class="btag">A <em>Header + footer</em></div>
+        <div class="track"><div class="bar lose" style="width:94.3%">0.84%</div></div>
+      </div>
+      <div class="brow">
+        <div class="btag">C <em>Simple</em></div>
+        <div class="track"><div class="bar lose" style="width:90.9%">0.81%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- why it won -->
+  <div class="card">
+    <div class="kicker">Why the crop header wins</div>
+    <div class="whygrid">
+      <div class="why">
+        <div class="why-h">Fewer links, sharper focus</div>
+        <p>Variation B also drops the link-heavy footer. With fewer competing links, subscribers' clicks concentrate on the main content and product CTAs instead of scattering — which is exactly what the higher click rate and revenue reflect.</p>
+      </div>
+      <div class="why">
+        <div class="why-h">A lighter, cleaner send</div>
+        <p>A leaner, link-lean email carries fewer spam signals, which supports stronger inbox placement over time — a compounding benefit as we scale this template across the program.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- stat tiles -->
+  <div class="tiles">
+    <div class="tile">
+      <div class="t-lab">Revenue lift vs current</div>
+      <div class="t-val up num">+25.7%</div>
+      <div class="t-sub">vs Header + Footer</div>
+    </div>
+    <div class="tile">
+      <div class="t-lab">Revenue lift vs Simple</div>
+      <div class="t-val up num">+32.9%</div>
+      <div class="t-sub">vs stripped-back design</div>
+    </div>
+    <div class="tile">
+      <div class="t-lab">Click-rate lift</div>
+      <div class="t-val up num">+6.1%</div>
+      <div class="t-sub">Crop header vs current</div>
+    </div>
+    <div class="tile">
+      <div class="t-lab">Consistency</div>
+      <div class="t-val num">11<span style="font-size:18px; color:var(--muted); font-weight:700;">/18</span></div>
+      <div class="t-sub">emails where B won revenue</div>
+    </div>
+  </div>
+
+  <!-- recommendation -->
+  <div class="rec">
+    <h3>What we're doing next</h3>
+    <p><b>Rolling out the Crop Header as GELPRO's default campaign template.</b> It's the clear winner — more revenue, more clicks, and it led on 11 of 18 individual emails, so this isn't a one-off spike.</p>
+    <p><b>Next test — send time.</b> With the template settled, we'll pin down the best time of day to land in the inbox, testing sends at <b>8am, 10am, 12pm and 2pm</b> to see which window drives the most opens, clicks and revenue — then keep compounding from there.</p>
+  </div>
+
+  <p class="footnote">Open rate is excluded from the verdict on purpose: all three versions used the same subject lines and opens landed level (≈62% across the board), so design didn't move opens — only clicks and revenue reflect the layout change. Results are directional across 18 campaigns; we'll keep validating as volume grows.</p>
+
+  <footer>
+    <div>Prepared by <b>Email Marketing Co</b> for GELPRO</div>
+    <div>Test #1 · Email template · Engaged 90-day</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
